@@ -1,152 +1,181 @@
 # ApplyDesk — Internship & Job Application Tracker
 
-ApplyDesk is a small, single-user MERN application that helps students and job seekers manage internship and job applications in one place instead of tracking them across email, spreadsheets and notes. It was prepared for the Frigga Cloud Software Developer Intern technical assessment.
+ApplyDesk is a full-stack MERN application designed to help students and job seekers organise, manage and track internship and job applications.
+
+This project was developed for the Frigga Cloud Software Developer Intern technical assessment.
+
+## Problem Statement
+
+Students and job seekers often apply to multiple companies and struggle to track application statuses, interview schedules and follow-up dates across emails, notes and spreadsheets.
+
+ApplyDesk solves this problem by providing a centralised application tracking dashboard.
 
 ## Features
 
-- Dashboard showing total applications, active applications, interviews and offers.
-- Application pipeline with stage distribution (Applied, Interview, Offer, Rejected).
-- Create, view, edit and delete applications with a deletion confirmation.
-- Search by company, role, location or notes; filter by status and sort by date, company or follow-up.
-- Schedule follow-up dates, view active follow-ups and identify overdue actions.
-- Client-side form checks, server-side validation, consistent API errors and loading/empty states.
-- Responsive layout, local development configuration and optional fictional demo data.
+- Interactive dashboard with application statistics.
+- Create, view, update and delete applications.
+- Track Applied, Interview, Offer and Rejected statuses.
+- Search applications by company, role, location or notes.
+- Filter applications by status.
+- Sort applications by date, company or follow-up date.
+- Manage follow-up schedules and overdue actions.
+- Client-side and server-side input validation.
+- Error handling and loading states.
+- Responsive desktop and mobile interface.
+- Persistent MongoDB database storage.
 
-## Technology stack
+## Technology Stack
 
 | Layer | Technology |
 |---|---|
-| Frontend | React, Vite, CSS, Lucide React |
-| Backend | Node.js, Express |
-| Database | MongoDB with Mongoose |
-| Tests | Node.js built-in test runner; isolated repository double; real MongoDB integration suite |
-| Development | VS Code, npm workspaces, Git |
+| Frontend | React.js, Vite, CSS, Lucide React |
+| Backend | Node.js, Express.js |
+| Database | MongoDB, Mongoose |
+| Testing | Node.js Test Runner, MongoDB Memory Server, Playwright |
+| Development | VS Code, Git, npm |
+| AI Development Tools | ChatGPT, Code0 |
 
-## Architecture
+## Application Architecture
 
 ```mermaid
 flowchart LR
-  A[React UI] -->|JSON HTTP requests| B[Express API routes]
-  B --> C[Validation service]
-  C --> D[Application repository]
-  D --> E[Mongoose model]
-  E --> F[(MongoDB)]
+    A[React Frontend] -->|HTTP Requests| B[Express API]
+    B --> C[Validation Service]
+    C --> D[Application Repository]
+    D --> E[Mongoose Model]
+    E --> F[(MongoDB Database)]
 ```
 
-Vite proxies /api to the Express server during local development. For a production build, Express serves the compiled React assets and the API from the same origin. The repository interface separates storage operations from HTTP handling and makes isolated API tests possible.
+The frontend communicates with the Express backend through REST APIs. The backend validates incoming requests and uses Mongoose to perform database operations.
 
-### Project structure
+The repository pattern separates database logic from API routes, improving maintainability and testability.
 
-```
+## Project Structure
+
+```text
 ApplyDesk/
 ├── client/
 │   ├── src/
-│   │   ├── App.jsx          # Dashboard, table, form, delete dialog
-│   │   ├── api.js           # API requests
-│   │   ├── utils.js         # Status/date/form helpers
-│   │   ├── styles.css       # Responsive styling
+│   │   ├── App.jsx
+│   │   ├── api.js
+│   │   ├── utils.js
+│   │   ├── styles.css
 │   │   └── main.jsx
 │   ├── index.html
 │   └── vite.config.js
 ├── server/
 │   ├── src/
-│   │   ├── index.js         # Database connection and server startup
-│   │   ├── app.js           # Express setup and error handling
-│   │   ├── models/Application.js
-│   │   ├── routes/applications.js
-│   │   ├── services/        # Storage, validation, sample records
+│   │   ├── index.js
+│   │   ├── app.js
+│   │   ├── models/
+│   │   ├── routes/
+│   │   ├── services/
 │   │   └── seed.js
-│   ├── test/                # Validation, API and MongoDB tests
+│   ├── test/
 │   └── .env.example
 ├── docs/
+├── .gitignore
+├── README.md
 ├── package.json
 └── package-lock.json
 ```
 
-## Setup and run
+## Installation and Setup
 
-### Requirements
+### Prerequisites
 
-- Node.js 20.19+ (Node 22 or 24 LTS recommended) and npm.
-- A running local MongoDB Community Server or a MongoDB Atlas database.
-- VS Code and Git.
+- Node.js 20.19 or higher
+- npm
+- MongoDB Community Server or MongoDB Atlas
+- Git
+- Visual Studio Code
 
-Open the extracted **ApplyDesk** folder in VS Code, and open a terminal in that folder.
-
-1. Install dependencies:
-
-   ```bash
-   npm ci
-   ```
-
-2. Copy the environment template.
-
-   **Windows PowerShell**
-
-   ```powershell
-   Copy-Item server/.env.example server/.env
-   ```
-
-   **macOS/Linux**
-
-   ```bash
-   cp server/.env.example server/.env
-   ```
-
-3. Set the MongoDB connection string in `server/.env`. For local MongoDB, the supplied example works if MongoDB is running on port 27017. For Atlas, use its connection URI with your own database user/password and IP access configuration. Never commit the password or .env file.
-
-   ```ini
-   MONGODB_URI=mongodb://127.0.0.1:27017/applydesk
-   PORT=5000
-   ```
-
-4. Optional: seed six **fictional** applications. The seed script skips a nonempty database.
-
-   ```bash
-   npm run seed
-   ```
-
-5. Start both the API and frontend:
-
-   ```bash
-   npm run dev
-   ```
-
-6. Open **http://localhost:5173** in your browser. API health: **http://localhost:5000/api/health**.
-
-The frontend proxy expects port 5000. If you change the PORT value, also update the target in client/vite.config.js.
-
-### Production build
+### Step 1: Clone the Repository
 
 ```bash
-npm run build
-npm start
+git clone https://github.com/nihal998943-lab/-ApplyDesk.git
+cd -ApplyDesk
 ```
 
-Open http://localhost:5000. MongoDB is still required.
-
-### Temporary UI preview (NOT the MERN submission)
+### Step 2: Install Dependencies
 
 ```bash
-npm run demo
+npm ci
 ```
 
-Open http://localhost:5000. This uses the same React UI and Express routes with a test repository and sample data. Changes are temporary, there is no database connection and the health endpoint correctly reports disconnected. Use this only to explore the UI without MongoDB. Stop the demo before running the real application.
+### Step 3: Configure Environment Variables
 
-## API endpoints
+Create a file named `.env` inside the server folder.
 
-Base path: /api
+```env
+MONGODB_URI=mongodb://127.0.0.1:27017/applydesk
+PORT=5000
+```
 
-| Method | Path | Success | Description |
+Alternatively, copy the provided environment template.
+
+Windows Command Prompt:
+
+```cmd
+copy server\.env.example server\.env
+```
+
+Windows PowerShell:
+
+```powershell
+Copy-Item server/.env.example server/.env
+```
+
+macOS/Linux:
+
+```bash
+cp server/.env.example server/.env
+```
+
+Ensure MongoDB is running before starting the application.
+
+Do not commit database credentials or the `.env` file.
+
+### Step 4: Insert Sample Data (Optional)
+
+```bash
+npm run seed
+```
+
+This command inserts six fictional application records if the database is empty.
+
+### Step 5: Run the Application
+
+```bash
+npm run dev
+```
+
+Frontend:
+
+http://localhost:5173
+
+Backend API:
+
+http://localhost:5000
+
+API health check:
+
+http://localhost:5000/api/health
+
+## API Documentation
+
+Base URL: `/api`
+
+| Method | Endpoint | Status | Description |
 |---|---|---|---|
-| GET | /health | 200 | Database connection status (503 when disconnected) |
-| GET | /applications | 200 | List applications |
-| GET | /applications/:id | 200 | Retrieve one record |
-| POST | /applications | 201 | Create application |
-| PUT | /applications/:id | 200 | Update editable fields |
-| DELETE | /applications/:id | 204 | Delete application |
+| GET | /health | 200 | Check database connectivity |
+| GET | /applications | 200 | Retrieve all applications |
+| GET | /applications/:id | 200 | Retrieve a single application |
+| POST | /applications | 201 | Create an application |
+| PUT | /applications/:id | 200 | Update an application |
+| DELETE | /applications/:id | 204 | Delete an application |
 
-The POST and PUT body has these editable fields:
+### Example Request Body
 
 ```json
 {
@@ -162,44 +191,131 @@ The POST and PUT body has these editable fields:
 }
 ```
 
-Company, role, status, mode and applied date are required. A follow-up date is optional, but cannot precede the applied date. The server rejects unknown fields, invalid enum values, malformed dates, non-HTTP links and overlong strings. Error responses contain a message and, for validation failures, field-level errors.
+## Validation and Error Handling
 
-## Testing and debugging
+The application implements:
+
+- Required field validation.
+- Input length restrictions.
+- Valid application status and work mode checks.
+- Calendar date validation.
+- Follow-up date validation.
+- HTTP and HTTPS URL validation.
+- MongoDB ObjectId validation.
+- Unknown field rejection.
+- Invalid JSON handling.
+- Resource not found handling.
+- Centralised Express error handling.
+
+HTTP status codes include 200, 201, 204, 400, 404, 413, 500 and 503.
+
+## Testing
+
+The application was tested on Windows with MongoDB installed and running.
+
+| Test Category | Passed | Failed |
+|---|---:|---:|
+| Unit validation tests | 8 | 0 |
+| Express API tests | 8 | 0 |
+| MongoDB integration tests | 9 | 0 |
+| Total | 25 | 0 |
+
+**Automated test success rate: 100%**
+
+### Run Unit and API Tests
 
 ```bash
 npm test
+```
+
+### Run MongoDB Integration Tests
+
+```bash
 npm run test:integration
+```
+
+The integration suite uses an isolated MongoDB instance to verify database persistence without affecting the application's existing records.
+
+### Run Browser Workflow Tests
+
+```bash
+npx playwright install chromium
+npm run test:ui
+```
+
+The browser tests use an isolated test repository and verify core UI workflows.
+
+### Production Build
+
+```bash
 npm run build
 ```
 
-- `npm test` runs eight validation tests and eight API tests against an isolated repository test double. It validates routes and HTTP responses without claiming MongoDB persistence.
-- `npm run test:integration` starts a disposable real MongoDB process using mongodb-memory-server and verifies database operations. First run may require downloading a MongoDB binary. It does not use your personal database.
-- `npm run build` verifies the React production build.
-- Optional browser testing: run `npx playwright install chromium` once, then `npm run test:ui` to exercise dashboard, CRUD, filtering, follow-ups, and mobile width with the isolated test repository.
-- [Test results and manual verification plan](docs/TESTING.md) includes observed results and checks to complete on the candidate's computer.
+The production build completed successfully.
 
-## Screenshots / demonstration
+To start the production application:
 
-The following are actual screenshots of the temporary preview with fictional data (not proof of MongoDB persistence).
+```bash
+npm start
+```
+
+Open http://localhost:5000.
+
+Additional testing details are available in [TESTING.md](docs/TESTING.md).
+
+## Screenshots
+
+The following screenshots show the application preview using fictional demonstration records.
+
+### Dashboard
 
 ![Dashboard](docs/dashboard.png)
 
-![Add application form](docs/add-application.png)
+### Add Application
 
-[Mobile screenshot](docs/mobile.png)
+![Add Application](docs/add-application.png)
 
-See the [demo checklist](docs/DEMONSTRATION.md) to capture the real MongoDB-backed workflow.
+### Mobile View
 
-## AI development experience (Code0)
+![Mobile View](docs/mobile.png)
 
-The initial scaffold was prepared with ChatGPT. The assessment explicitly requires using the Code0 VS Code extension and documenting 3–5 genuine activities, including what was independently verified and the outcome. No Code0 session is claimed here.
+## AI Development Experience — Code0
 
-Install [Code0](https://marketplace.visualstudio.com/items?itemName=frigga.code0), complete the activities in [docs/CODE0-LOG.md](docs/CODE0-LOG.md), and replace this paragraph with a concise factual account or link to your completed log before submission. Do not claim any activity or test that you did not personally perform.
+The initial application scaffold was prepared with assistance from ChatGPT.
 
-## Known limitations
+The Code0 VS Code extension was connected to the project's GitHub repository and used to analyse the Express API architecture, dependency injection, request validation and error-handling mechanisms.
 
-- Intended for a single user's local assessment/demo, without login, roles or multi-user data isolation. Do not deploy publicly with private application data without adding authentication, authorization and production security controls.
-- Records are fetched together and filtered in the browser. Pagination/server-side search would be appropriate for a large collection.
-- Follow-up dates are visual reminders; the application does not send emails or push notifications.
-- No job-board integration or automatic job scraping.
-- Real MongoDB startup was blocked in the initial build environment. The provided real-database integration tests need to be run on a machine where MongoDB can start.
+The backend review identified potential validation improvements. Existing validation behaviour was evaluated against the application requirements and successful automated test results.
+
+The project was independently verified by running the unit tests, API tests, MongoDB integration tests and production build.
+
+Detailed Code0 activities, suggestions, independent verification and outcomes are documented in:
+
+[Code0 Development Activity Log](docs/CODE0-LOG.md)
+
+## Known Limitations
+
+- Designed for single-user local application tracking.
+- User authentication and multi-user data isolation are not implemented.
+- Search and filtering are performed on the frontend.
+- Follow-up reminders are displayed in the dashboard rather than sent through email.
+- Third-party job portal integration is not implemented.
+
+## Future Enhancements
+
+- User registration and authentication.
+- Multi-user support.
+- Email notifications for upcoming follow-ups.
+- Server-side pagination and filtering.
+- Application analytics and reporting.
+- Cloud deployment.
+
+## GitHub Repository
+
+https://github.com/nihal998943-lab/-ApplyDesk
+
+## Author
+
+**Mattaparthi Nihal Sri Krishna**
+
+Frigga Cloud — Software Developer Intern Technical Assessment

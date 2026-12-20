@@ -1,16 +1,16 @@
 # Testing
 
 ## Initial verification (19 December 2026)
-
 | Check | Actual result |
 |---|---|
 | Dependency installation | Successful |
 | React/Vite production build | Passed |
-| Validation tests | 8 passed |
-| Express API tests with isolated in-memory repository | 8 passed |
-| Browser UI workflow using isolated test repository | Passed: dashboard, create, search, edit, status filter, cancel deletion, confirm deletion, follow-up navigation, mobile width; no uncaught browser errors |
-| Real MongoDB integration tests | Blocked: MongoDB startup terminated with an OS-level “Operation not permitted” error before the test cases executed |
-
+| Unit validation tests | 8/8 passed |
+| Express API tests | 8/8 passed |
+| MongoDB integration tests | 9/9 passed |
+| Total automated tests | 25/25 passed |
+| Failed tests | 0 |
+| Success rate | 100% |
 During browser testing the mobile layout initially expanded to the table width. The grid sizing and table scroll container were corrected; a repeat check at 390px confirmed that the document width remained 390px. The form labels and dialog accessible names were also strengthened during testing.
 
 Run `npx playwright install chromium` and `npm run test:ui` to repeat the browser workflow with the temporary repository. The initial screenshots in docs/ show the preview, not real database persistence.

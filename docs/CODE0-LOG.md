@@ -8,13 +8,16 @@ The assessment requires 3–5 development activities using the Code0 VS Code ext
 3. Run these tasks yourself. Save Code0's actual responses or screenshots when appropriate. Do not send credentials, MongoDB URIs containing passwords or private information.
 4. Document what Code0 suggested, what you modified or kept, how you verified it and the final outcome.
 
-## Activity 1 — Understand backend architecture
-- Open: server/src/routes/applications.js and server/src/services/applicationRepository.js
-- Suggested prompt: "Explain the request flow for creating and updating an application. Identify any missing validation or error handling, without rewriting the code."
-- Independent verification: Trace POST /api/applications through validation and the repository; run the relevant tests.
-- What Code0 suggested: **[fill after using Code0]**
-- What I independently verified: **[fill]**
-- Changes / final outcome: **[fill]**
+## Activity 1 — Understand backend architecture- What Code0 suggested: Reviewed Express API architecture,
+  dependency injection, request validation and error handling.
+  Suggested additional validation checks and test cases.
+
+- What I independently verified: Ran unit, API and MongoDB
+  integration tests. All 25 tests passed successfully.
+
+- Changes / final outcome: Confirmed that invalid inputs,
+  unknown fields and invalid IDs are correctly rejected.
+  Existing core validation was retained.
 
 ## Activity 2 — Review React form
 - Open: client/src/App.jsx and client/src/api.js
